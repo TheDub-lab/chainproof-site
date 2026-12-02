@@ -123,8 +123,10 @@ The receiver code lives in `TheDub-lab/agentcover-sovereign`; deployment is via
   `/opt/agentcover/data/admin_key` (never commit or paste it publicly).
 - Nightly local backup at 03:15 UTC via `chainproof-backup.timer`, retained
   14 days under `/opt/agentcover/backups`.
-- Still required: `evidence` A record → `5.222.13.145` (DNS only), an
-  off-VPS copy of the backups, and an external uptime monitor.
+- Public endpoint verified: `https://evidence.chainproof.site/v1/health`
+  returns 200 with a valid Let's Encrypt certificate.
+- Still required: an off-VPS copy of the backups and an external uptime
+  monitor.
 
 ## Copy rules (important)
 
