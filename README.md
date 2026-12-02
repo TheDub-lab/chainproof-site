@@ -13,7 +13,7 @@ Edit `config.js`:
 ```js
 window.CHAINPROOF_CONFIG = {
   stripeFounderLink: "https://buy.stripe.com/...", // founder deal Payment Link
-  bookingLink: "https://cal.com/chainproof/15min", // Cal.com event
+  bookingLink: "", // set after creating the Cal.com event
   email: "founder@chainproof.site",
   cloudflareAnalyticsToken: ""                    // optional
 };
