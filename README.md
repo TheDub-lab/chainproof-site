@@ -3,8 +3,8 @@
 Static landing page and founder-deal funnel for **ChainProof** — tamper-evident
 audit trails for AI agents.
 
-No build step. Plain HTML, CSS, and a small JS file. Deployed on Cloudflare
-Pages at `https://chainproof.site`.
+No build step. Plain HTML, CSS, and a small JS file. Served by Caddy on the
+ChainProof Hetzner VPS at `https://chainproof.site`.
 
 ## Before launch: set the public links
 
@@ -33,42 +33,38 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Hetzner VPS + Caddy)
 
-1. Push this repo to GitHub.
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Select this repo. Framework preset: **None**. Build command: empty.
-   Build output directory: `/` (root).
-4. Add custom domain `chainproof.site` to the Pages project.
-5. Add `www.chainproof.site` and redirect it to the apex with a Cloudflare
-   Redirect Rule (the `_redirects` file covers it when both domains are on the
-   Pages project, but a Redirect Rule is more reliable).
-6. Add the Cloudflare Web Analytics token to `config.js` if you want analytics.
+The site is served from `/var/www/chainproof.site` on the same VPS as the
+receiver.
+
+```bash
+rsync -az --delete --exclude '.git' ./ root@5.222.13.145:/var/www/chainproof.site/
+ssh root@5.222.13.145 'chown -R root:root /var/www/chainproof.site && systemctl reload caddy'
+```
+
+Caddy handles TLS, `www → apex`, security headers, gzip/zstd, immutable asset
+caching, and the custom 404 page. Add the Cloudflare Web Analytics token to
+`config.js` if you want analytics.
 
 ## DNS (chainproof.site)
 
 The domain is registered through Lovable (underlying registrar: Name.com) and
-currently uses Lovable-managed DNS. Current records:
+uses Cloudflare DNS (`daisy`/`milan`). The old Lovable app is retired.
 
-- `A @ → 185.158.133.1` (old Lovable app)
-- `A www → 185.158.133.1`
-- no email/MX records yet
+Current records:
 
-To move it to Cloudflare and retire the old app:
+- `A @ → 5.222.13.145` (landing page, DNS only)
+- `A www → 5.222.13.145` (redirects to apex, DNS only)
+- `A evidence → 5.222.13.145` (receiver, DNS only)
+- `MX @ → mx01/mx02.mail.icloud.com` (priority 10)
+- `TXT @` SPF: `v=spf1 include:icloud.com ~all`
+- `CNAME sig1._domainkey → sig1.dkim.chainproof.site.at.icloudmailadmin.com`
+- `TXT _dmarc`: `v=DMARC1; p=none; rua=mailto:founder@chainproof.site`
+- Apple domain verification TXT: add the value iCloud shows for
+  `chainproof.site` if it is not already present.
 
-1. Add `chainproof.site` as a zone in Cloudflare (Free plan).
-2. In Lovable → **Workspace settings → Workspace domains → chainproof.site**
-   → **Advanced → Nameservers**, replace Lovable's nameservers with the pair
-   Cloudflare assigns, then confirm.
-3. In Cloudflare, add `A evidence → 5.222.13.145`, **DNS only** (grey cloud),
-   so Caddy can issue its own TLS certificate.
-4. Set up iCloud email for `founder@chainproof.site` and add its MX, SPF,
-   Apple verification TXT, DKIM CNAME, and DMARC TXT in Cloudflare.
-5. Connect the Pages project to `chainproof.site` and `www`; Cloudflare will
-   create the records automatically.
-
-Do not remove Lovable DNS until the new records are ready, or email/site
-services that still depend on it will break.
+Records are DNS-only so Caddy can issue and renew Let's Encrypt certificates.
 
 ## Stripe (founder deal)
 
@@ -101,13 +97,12 @@ Create a free Cal.com event at `cal.com/chainproof/15min`:
 
 ## Email
 
-The domain already has iCloud MX, SPF, Apple domain verification, and iCloud
-DKIM. Remaining steps:
+MX, SPF, iCloud DKIM, and DMARC are configured in Cloudflare. Remaining steps:
 
-1. Verify `chainproof.site` under iCloud+ → Custom Email Domain.
-2. Create `founder@chainproof.site` (and `security@` if available).
-3. Add the DMARC TXT record above.
-4. Send/receive tests to Gmail and Outlook; run the message through
+1. Confirm `chainproof.site` is verified under iCloud+ → Custom Email Domain.
+   Add the Apple verification TXT if iCloud still shows it as pending.
+2. Confirm `founder@chainproof.site` (and `security@` if used) can receive.
+3. Send/receive tests to Gmail and Outlook; run a message through
    mail-tester.com before cold outreach.
 
 ## Receiver
