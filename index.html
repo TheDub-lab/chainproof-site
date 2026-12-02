@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChainProof — Tamper-evident audit trails for AI agents</title>
+<meta name="description" content="Your AI agent took an action. Can you prove what it did? ChainProof holds a tamper-evident, third-party record of every agent decision — hash-chained, signed, and verifiable.">
+<link rel="canonical" href="https://chainproof.net/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChainProof">
+<meta property="og:title" content="ChainProof — Tamper-evident audit trails for AI agents">
+<meta property="og:description" content="Hash-chained, Ed25519-signed evidence of what your AI agent did. A third-party record you don't control, so it can't be quietly edited.">
+<meta property="og:url" content="https://chainproof.net/">
+<meta property="og:image" content="https://chainproof.net/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChainProof — Tamper-evident audit trails for AI agents">
+<meta name="twitter:description" content="Hash-chained, Ed25519-signed evidence of what your AI agent did. A third-party record you don't control.">
+<meta name="twitter:image" content="https://chainproof.net/assets/og.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js"></script>
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">Chain<span>Proof</span></a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#proof">What you can prove</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" data-link="stripe" href="#founder">Claim founder deal</a>
+  </div>
+</nav>
+
+<header class="hero" id="main">
+  <span class="tag">AI AGENT GOVERNANCE · EVIDENCE</span>
+  <h1>Your AI agent took an action.<br><em>Can you prove what it did?</em></h1>
+  <p class="sub">ChainProof holds a tamper-evident, third-party record of every decision your agent makes — hash-chained, signed, and verifiable by anyone you give the key to.</p>
+  <div class="cta">
+    <a class="btn btn-primary" data-link="stripe" href="#founder">Claim founder deal — $24/agent/mo</a>
+    <a class="btn btn-ghost" data-link="booking" href="#founder">Book a 15-min walkthrough →</a>
+  </div>
+  <p class="note">Founder cohort: 3 spots. Onboarding within 1 business day.</p>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p class="lead">88% of enterprise agent projects never ship to production (IDC/Lenovo). The missing piece isn't capability — it's <strong>accountability</strong>. When your agent moves money, sends email, or touches customer data, "the logs said so" isn't evidence. Logs live on the same host as the agent; whoever controls the host controls the record.</p>
+
+  <figure class="demo">
+    <video src="/assets/injection-demo.mp4" poster="/assets/injection-demo-poster.png" width="720" height="664" muted loop playsinline controls preload="none" aria-label="The same prompt-injection attack succeeding without the guard and being blocked and recorded with the guard.">
+      Your browser does not support the demo video.
+    </video>
+    <figcaption>The same prompt injection, with and without the guard. With ChainProof, the blocked action is recorded in a chain a third party can verify.</figcaption>
+  </figure>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="lead">The open-source guard (MIT, <code class="inline">pip install safety-protocol</code>) runs next to your agent and enforces deny-by-default policy. Every decision is hash-chained and shipped to our independent receiver — a record <em>you</em> don't control, so it can't be quietly edited after the fact.</p>
+  <div class="cards">
+    <div class="card"><span class="step-num">Step 1</span><h3>Enforce locally</h3><p>The guard sits on the only path to your agent's tools. Deny-by-default scope, spend caps, approval gates, kill switch.</p></div>
+    <div class="card"><span class="step-num">Step 2</span><h3>Chain every decision</h3><p>Each decision is hashed into an append-only chain. Tampering breaks the chain — visibly.</p></div>
+    <div class="card"><span class="step-num">Step 3</span><h3>Ship off-host</h3><p>Decisions go to the ChainProof receiver over TLS. You get a signed receipt per batch; we hold the evidence.</p></div>
+    <div class="card"><span class="step-num">Step 4</span><h3>Verify anytime</h3><p><code class="inline">GET /v1/agents/{id}/verify</code> re-checks the stored chain. Pull events and monthly summaries as JSON.</p></div>
+  </div>
+  <pre><span class="step-num"># your side (free, MIT):</span>
+pip install safety-protocol
+
+<span class="step-num"># point the guard at the receiver:</span>
+{ "shipping": { "receiver_url": "https://evidence.chainproof.net",
+                "api_key": "your-key", "log_params": "none" } }</pre>
+</section>
+
+<section id="proof">
+  <h2>What you can prove</h2>
+  <div class="cards">
+    <div class="card"><h3>What the agent did</h3><p>Every action, target, method, and decision — allowed or denied — with timestamps, the rule ID, and the reason.</p></div>
+    <div class="card"><h3>What the policy said</h3><p>The exact <code class="inline">config_hash</code> in force for each decision, so "the limits were set correctly" is checkable, not asserted.</p></div>
+    <div class="card"><h3>That the record is whole</h3><p>Monotonic sequence with no gaps; a hash chain that breaks on any edit; Ed25519-signed receipts from a third party.</p></div>
+    <div class="card"><h3>Without leaking data</h3><p>Raw parameters never leave your host by default — only digests and key names. Privacy is the default, not an option.</p></div>
+  </div>
+</section>
+
+<section id="founder">
+  <h2>Founder deal</h2>
+  <p class="lead">Three customers. $24 per agent per month. A direct line to the person who wrote the guard.</p>
+  <div class="deal">
+    <div>
+      <ul>
+        <li>Hosted receiver, signed receipts, verify endpoint, JSON API access, monthly summaries.</li>
+        <li>Append-only evidence retained for the life of your subscription; deletion on request.</li>
+        <li>Manual onboarding: pay, book a 15-minute call, and we create your agent key within 1 business day.</li>
+        <li>Founder rate locked while you stay subscribed.</li>
+        <li>Your feedback shapes the roadmap.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" data-link="stripe" href="#founder">Claim founder deal — $24/agent/mo</a>
+        <a class="btn btn-ghost" data-link="booking" href="#founder">Book a 15-min call</a>
+      </div>
+      <p class="note">Prefer to ask first? <a data-link="email" href="mailto:founder@chainproof.net">founder@chainproof.net</a></p>
+    </div>
+    <div class="price-card">
+      <span class="spots">3 founder spots</span>
+      <div class="price">$24<span>/agent/mo</span></div>
+      <p>Billed monthly through Stripe. Cancel anytime.</p>
+      <p>Pay → 15-min onboarding → agent key within 1 business day.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Straight talk</h2>
+  <div class="honesty">
+    <p>The enforcement engine is <strong>tested, not audited</strong> — covered by a test suite, with no independent security review yet. The on-chain layer is simulated and we won't sell it as "blockchain-verified." Enforcement holds only when the guard is the only path to the capability; the full threat model is in the repository. If you need SOC 2 before signing, that's a conversation, not a checkbox. No security theater.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details>
+      <summary>Isn't this just logging?</summary>
+      <p>Logs are editable by whoever owns the host. ChainProof is a hash chain held by a third party, with Ed25519-signed receipts — the difference between an assertion and evidence.</p>
+    </details>
+    <details>
+      <summary>Do raw parameters leave my host?</summary>
+      <p>Not by default. The guard ships a digest of the parameters and the parameter names; <code class="inline">log_params</code> defaults to <code class="inline">none</code>. You can opt into redacted or full logging, but privacy is the default.</p>
+    </details>
+    <details>
+      <summary>How do I get access?</summary>
+      <p>Claim the founder deal, then book the 15-minute onboarding call. We create your client and agent through the admin API and send the agent key once, within 1 business day. There is no self-serve signup yet.</p>
+    </details>
+    <details>
+      <summary>What about retention and export?</summary>
+      <p>Evidence is append-only and retained for the life of your subscription; deletion is handled on request. You can pull events and monthly summaries as JSON through the API. There is no CSV or PDF export yet.</p>
+    </details>
+    <details>
+      <summary>Are you audited?</summary>
+      <p>No. The SDK is MIT and readable, and the enforcement engine is tested, not audited. The repository states this plainly. We would rather show you the threat model than a certificate we haven't earned.</p>
+    </details>
+    <details>
+      <summary>Is any of this on-chain?</summary>
+      <p>The on-chain layer is simulated today and is not part of what we sell. The hash chain and signed receipts are real now.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <p>ChainProof · built on <a href="https://github.com/TheDub-lab/agentcover-sovereign" rel="noopener">safety-protocol</a> (MIT SDK / BSL platform) · <a data-link="email" href="mailto:founder@chainproof.net">founder@chainproof.net</a></p>
+  <div class="footer-links">
+    <a href="https://github.com/TheDub-lab/agentcover-sovereign" rel="noopener">GitHub</a>
+    <a href="https://pypi.org/project/safety-protocol/" rel="noopener">PyPI</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="mailto:security@chainproof.net">Security</a>
+  </div>
+  <p class="tagline">The agent proposes; the protocol decides.</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ChainProof — tamper-evident audit trails for AI agents">
+  <defs>
+    <radialGradient id="glow" cx="18%" cy="12%" r="70%">
+      <stop offset="0%" stop-color="#0e7490" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#164e63"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0b0e14"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <g stroke="#1b2230" stroke-width="1" opacity="0.55">
+    <path d="M0 140H1200M0 280H1200M0 420H1200M0 560H1200"/>
+    <path d="M140 0V630M340 0V630M540 0V630M740 0V630M940 0V630M1140 0V630"/>
+  </g>
+
+  <g transform="translate(80,74)">
+    <rect x="0" y="0" width="58" height="58" rx="13" fill="#0c1a26" stroke="#164e63" stroke-width="2"/>
+    <g fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round">
+      <rect x="7" y="22" width="25" height="13" rx="6.5" transform="rotate(-38 19.5 28.5)"/>
+      <rect x="25" y="22" width="25" height="13" rx="6.5" transform="rotate(-38 37.5 28.5)"/>
+    </g>
+    <text x="76" y="39" fill="#e6e6e6" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5">Chain<tspan fill="#7dd3fc">Proof</tspan></text>
+  </g>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="80" y="268" fill="#e6e6e6" font-size="68" font-weight="700" letter-spacing="-2">Your AI agent took an action.</text>
+    <text x="80" y="348" fill="#7dd3fc" font-size="68" font-weight="700" letter-spacing="-2">Can you prove what it did?</text>
+    <text x="80" y="424" fill="#9aa4b2" font-size="28">Tamper-evident, third-party audit trails for AI agents.</text>
+    <text x="80" y="466" fill="#9aa4b2" font-size="28">Hash-chained. Signed. Verifiable.</text>
+  </g>
+
+  <g transform="translate(80,520)">
+    <rect x="0" y="0" width="300" height="52" rx="10" fill="#0c1a26" stroke="#164e63" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#7dd3fc" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600">chainproof.net</text>
+  </g>
+
+  <g opacity="0.85" transform="translate(945,330) scale(0.72)">
+    <rect x="0" y="55" width="180" height="86" rx="43" fill="none" stroke="#7dd3fc" stroke-width="12" transform="rotate(-38 90 98)"/>
+    <rect x="120" y="55" width="180" height="86" rx="43" fill="none" stroke="#7dd3fc" stroke-width="12" opacity="0.6" transform="rotate(-38 210 98)"/>
+  </g>
+</svg>

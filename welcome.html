@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to ChainProof</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/config.js"></script>
+<script defer src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">Chain<span>Proof</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="#main">Next steps</a>
+  </div>
+</nav>
+
+<main class="welcome" id="main">
+  <span class="tag">FOUNDER ONBOARDING</span>
+  <h1>You're in. Let's get your evidence flowing.</h1>
+  <p class="sub">If you just paid, a Stripe receipt is on its way to your inbox. Here is what happens next.</p>
+
+  <ol class="steps">
+    <li><strong>Book the 15-minute onboarding call.</strong> We confirm your agent, your framework, and how the guard will ship events. <a data-link="booking" href="https://cal.com/chainproof/15min">Pick a time →</a></li>
+    <li><strong>We create your client and agent.</strong> The receiver returns an agent key once. We send it to you securely — no self-serve dashboard yet.</li>
+    <li><strong>Point the guard at <code class="inline">https://evidence.chainproof.net</code>.</strong> Set <code class="inline">receiver_url</code>, your agent key, and <code class="inline">log_params: "none"</code>.</li>
+    <li><strong>Verify.</strong> Call <code class="inline">GET /v1/agents/{id}/verify</code> and pull the monthly summary. You should see a growing chain and signed receipts.</li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn btn-primary" data-link="booking" href="https://cal.com/chainproof/15min">Book onboarding</a>
+    <a class="btn btn-ghost" data-link="email" href="mailto:founder@chainproof.net">Email the founder</a>
+  </div>
+
+  <p class="note">Haven't paid yet? <a href="/#founder">Go back to the founder deal</a>.</p>
+</main>
+
+<footer>
+  <p>ChainProof · <a data-link="email" href="mailto:founder@chainproof.net">founder@chainproof.net</a></p>
+  <div class="footer-links">
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>
