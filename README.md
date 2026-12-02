@@ -102,14 +102,19 @@ DKIM. Remaining steps:
 
 ## Receiver
 
-The product is deployed separately from this repo (see
-`business-plans/deploy_receiver.sh` and the `agentcover-sovereign` repo).
+Deployed at `https://evidence.chainproof.net` on a Hetzner VPS (Ubuntu 26.04).
+The receiver code lives in `TheDub-lab/agentcover-sovereign`; deployment is via
+`business-plans/deploy_receiver.sh`.
 
-- Add a tiny `GET /v1/health` endpoint to the receiver before deployment.
-- Deploy to `evidence.chainproof.net`.
-- Verify: health endpoint, create a client/agent, send a batch, check
-  `GET /v1/agents/{id}/verify`, and read the monthly report.
-- Add a nightly SQLite backup and an uptime monitor.
+- `GET /v1/health` is public and returns `{"status":"ok","time":"..."}`.
+- systemd service: `agentcover-receiver` (listens on `127.0.0.1:8787`).
+- Caddy terminates TLS and proxies `evidence.chainproof.net`.
+- Data: `/opt/agentcover/data/receiver.db`; admin key in
+  `/opt/agentcover/data/admin_key` (never commit or paste it publicly).
+- Nightly local backup at 03:15 UTC via `chainproof-backup.timer`, retained
+  14 days under `/opt/agentcover/backups`.
+- Still required: `evidence` A record → `5.222.13.145` (DNS only), an
+  off-VPS copy of the backups, and an external uptime monitor.
 
 ## Copy rules (important)
 
