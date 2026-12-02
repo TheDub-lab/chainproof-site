@@ -39,7 +39,7 @@ The site is served from `/var/www/chainproof.site` on the same VPS as the
 receiver.
 
 ```bash
-rsync -az --delete --exclude '.git' ./ root@5.222.13.145:/var/www/chainproof.site/
+rsync -az --delete --exclude '.git' --exclude 'README.md' --exclude '_headers' --exclude '_redirects' --exclude '.gitignore' ./ root@5.222.13.145:/var/www/chainproof.site/
 ssh root@5.222.13.145 'chown -R root:root /var/www/chainproof.site && systemctl reload caddy'
 ```
 
@@ -119,7 +119,7 @@ The receiver code lives in `TheDub-lab/agentcover-sovereign`; deployment is via
 - Nightly local backup at 03:15 UTC via `chainproof-backup.timer`, retained
   14 days under `/opt/agentcover/backups`.
 - Public endpoint verified: `https://evidence.chainproof.site/v1/health`
-  returns 200 with a valid Let's Encrypt certificate.
+  returns 200 with a valid ACME certificate.
 - Still required: an off-VPS copy of the backups and an external uptime
   monitor.
 
