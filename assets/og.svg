@@ -36,7 +36,7 @@
 
   <g transform="translate(80,520)">
     <rect x="0" y="0" width="300" height="52" rx="10" fill="#0c1a26" stroke="#164e63" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#7dd3fc" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600">chainproof.net</text>
+    <text x="20" y="34" fill="#7dd3fc" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="600">chainproof.site</text>
   </g>
 
   <g opacity="0.85" transform="translate(945,330) scale(0.72)">

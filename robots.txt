@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /welcome.html
 
-Sitemap: https://chainproof.net/sitemap.xml
+Sitemap: https://chainproof.site/sitemap.xml

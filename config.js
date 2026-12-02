@@ -9,7 +9,7 @@ window.CHAINPROOF_CONFIG = {
   bookingLink: "https://cal.com/chainproof/15min",
 
   // Public contact address shown on the site.
-  email: "founder@chainproof.net",
+  email: "founder@chainproof.site",
 
   // Optional: Cloudflare Web Analytics token. Leave blank to disable.
   cloudflareAnalyticsToken: ""

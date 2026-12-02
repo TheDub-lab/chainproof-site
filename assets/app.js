@@ -2,7 +2,7 @@
   "use strict";
 
   var cfg = window.CHAINPROOF_CONFIG || {};
-  var email = cfg.email || "founder@chainproof.net";
+  var email = cfg.email || "founder@chainproof.site";
   var booking = cfg.bookingLink || "";
   var stripe = cfg.stripeFounderLink || "";
 
