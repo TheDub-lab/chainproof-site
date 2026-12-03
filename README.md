@@ -12,19 +12,18 @@ Edit `config.js`:
 
 ```js
 window.CHAINPROOF_CONFIG = {
-  stripeFounderLink: "https://buy.stripe.com/...", // founder deal Payment Link
+  stripeFounderLink: "", // optional text-link fallback; buy button is embedded
   bookingLink: "", // set after creating the Cal.com event
   email: "founder@chainproof.site",
   cloudflareAnalyticsToken: ""                    // optional
 };
 ```
 
-- If `stripeFounderLink` is empty, the primary CTA falls back to the booking
-  link (or email if booking is also empty). The site is safe to deploy before
-  Stripe is ready.
+- The founder CTA is the embedded Stripe buy button in `index.html`; the
+  `stripeFounderLink` config is only a text-link fallback and can stay empty.
 - `assets/app.js` captures `utm_*` / `ref` parameters, stores them in
-  `sessionStorage`, and appends `client_reference_id` to the Stripe link and
-  the UTM parameters to the Cal.com link.
+  `sessionStorage`, sets `client-reference-id` on the buy button, and appends
+  `client_reference_id` to a Stripe link fallback.
 
 ## Local preview
 
@@ -68,10 +67,12 @@ Records are DNS-only so Caddy can issue and renew Let's Encrypt certificates.
 
 ## Stripe (founder deal)
 
-Create in live mode on the existing ChainProof account:
+Live mode on the existing ChainProof account:
 
-- Product: **ChainProof Agent Evidence**
+- Product: **Founder Deal**
 - Price: **$24.99 per agent per month**, recurring, adjustable quantity.
+- Embedded buy button: `buy_btn_1Uifxe1WySkNJSGEtB9cLus2` in
+  `index.html`, using the live publishable key and card layout.
 - Payment Link settings:
   - Collect customer email.
   - Allow quantity adjustment (1–20).
@@ -79,7 +80,8 @@ Create in live mode on the existing ChainProof account:
   - After payment: redirect to `https://chainproof.site/welcome.html`.
   - Limit to 3 payments (or deactivate the link after 3 founder customers).
   - Statement descriptor: `CHAINPROOF`.
-- Paste the link into `config.js` as `stripeFounderLink`.
+- The buy button card currently says **Subscribe**; change its call to action
+  and colors in the Stripe buy-button editor if you want it to match the site.
 
 The flow is manual by design: payment → 15-minute onboarding call → the
 operator creates the client/agent via the receiver admin API and sends the
@@ -163,5 +165,6 @@ robots.txt, sitemap.xml
 - Never commit secrets. Stripe Payment Links and Cal.com links are public;
   Stripe secret keys, Cloudflare API tokens, receiver admin keys, and customer
   data are not.
-- The site has a strict CSP and no inline scripts or styles. If you add a
-  third-party embed, update `_headers` accordingly.
+- The site has a strict CSP with no inline scripts/styles. It allows the
+  Stripe buy button from `https://js.stripe.com`; update `_headers` and the
+  Caddy header if you add another third-party embed.
