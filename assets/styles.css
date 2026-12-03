@@ -184,6 +184,17 @@ h1 em {
   border-color: #555;
 }
 
+.stripe-buy {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+}
+
+.stripe-buy stripe-buy-button {
+  max-width: 100%;
+}
+
 .note {
   margin-top: 14px;
   font-size: 13.5px;

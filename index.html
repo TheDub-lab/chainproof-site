@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/config.js"></script>
 <script defer src="/assets/app.js"></script>
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +32,7 @@
     <a href="#how">How it works</a>
     <a href="#proof">What you can prove</a>
     <a href="#faq">FAQ</a>
-    <a class="nav-cta" data-link="stripe" href="#founder">Claim founder deal</a>
+    <a class="nav-cta" href="#founder">Claim founder deal</a>
   </div>
 </nav>
 
@@ -40,7 +41,7 @@
   <h1>Your AI agent took an action.<br><em>Can you prove what it did?</em></h1>
   <p class="sub">ChainProof holds a tamper-evident, third-party record of every decision your agent makes — hash-chained, signed, and verifiable by anyone you give the key to.</p>
   <div class="cta">
-    <a class="btn btn-primary" data-link="stripe" href="#founder">Claim founder deal — $24/agent/mo</a>
+    <a class="btn btn-primary" href="#founder">Claim founder deal — $24/agent/mo</a>
     <a class="btn btn-ghost" data-link="booking" href="#founder">Book a 15-min walkthrough →</a>
   </div>
   <p class="note">Founder cohort: 3 spots. Onboarding within 1 business day.</p>
@@ -98,10 +99,17 @@ pip install safety-protocol
         <li>Your feedback shapes the roadmap.</li>
       </ul>
       <div class="cta">
-        <a class="btn btn-primary" data-link="stripe" href="#founder">Claim founder deal — $24/agent/mo</a>
+        <div class="stripe-buy">
+          <stripe-buy-button
+            buy-button-id="buy_btn_1Uifxe1WySkNJSGEtB9cLus2"
+            publishable-key="pk_live_51T8aup1WySkNJSGEP4G9szFzf8YR29nL8vVF0wucXFKiBRNJqW69bsiX5qlOUOdFPRRkEkkYBypzrpF4SfHLptqu00tKe2qiSc"
+            client-reference-id="direct">
+          </stripe-buy-button>
+        </div>
         <a class="btn btn-ghost" data-link="booking" href="#founder">Book a 15-min call</a>
       </div>
-      <p class="note">Prefer to ask first? <a data-link="email" href="mailto:founder@chainproof.site">founder@chainproof.site</a></p>
+      <noscript><p class="note"><a href="mailto:founder@chainproof.site?subject=ChainProof%20founder%20deal">Email us to claim the founder deal</a></p></noscript>
+      <p class="note">Secure checkout by Stripe. Prefer to ask first? <a data-link="email" href="mailto:founder@chainproof.site">founder@chainproof.site</a></p>
     </div>
     <div class="price-card">
       <span class="spots">3 founder spots</span>

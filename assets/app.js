@@ -49,9 +49,11 @@
   function clientReference() {
     var bits = [];
     ["utm_source", "utm_medium", "utm_campaign"].forEach(function (key) {
-      if (stored[key]) bits.push(key.replace("utm_", "") + "=" + stored[key]);
+      if (stored[key]) {
+        bits.push(key.replace("utm_", "") + "-" + String(stored[key]).replace(/[^A-Za-z0-9_-]/g, "_"));
+      }
     });
-    var ref = bits.join("|").slice(0, 190);
+    var ref = bits.join("_").slice(0, 190);
     return ref || "direct";
   }
 
@@ -96,6 +98,10 @@
 
   document.querySelectorAll('[data-link="email"]').forEach(function (el) {
     el.setAttribute("href", mailto("ChainProof founder deal"));
+  });
+
+  document.querySelectorAll("stripe-buy-button").forEach(function (el) {
+    el.setAttribute("client-reference-id", clientReference());
   });
 
   if (cfg.cloudflareAnalyticsToken) {
