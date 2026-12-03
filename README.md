@@ -71,7 +71,7 @@ Records are DNS-only so Caddy can issue and renew Let's Encrypt certificates.
 Create in live mode on the existing ChainProof account:
 
 - Product: **ChainProof Agent Evidence**
-- Price: **$24 per agent per month**, recurring, adjustable quantity.
+- Price: **$24.99 per agent per month**, recurring, adjustable quantity.
 - Payment Link settings:
   - Collect customer email.
   - Allow quantity adjustment (1–20).
