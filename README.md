@@ -56,14 +56,12 @@ Current records:
 - `A @ → 5.222.13.145` (landing page, DNS only)
 - `A www → 5.222.13.145` (redirects to apex, DNS only)
 - `A evidence → 5.222.13.145` (receiver, DNS only)
-- `MX @ → mx01/mx02.mail.icloud.com` (priority 10)
-- `TXT @` SPF: `v=spf1 include:icloud.com ~all`
-- `CNAME sig1._domainkey → sig1.dkim.chainproof.site.at.icloudmailadmin.com`
+- `MX @ → route1/route2/route3.mx.cloudflare.net` (Cloudflare Email Routing)
+- `TXT @` SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all`
+- `TXT cf2024-1._domainkey` — Cloudflare Email Routing DKIM
 - `TXT _dmarc`: `v=DMARC1; p=none; rua=mailto:founder@chainproof.site`
-- Apple domain verification TXT: add the value iCloud shows for
-  `chainproof.site` if it is not already present.
 
-Records are DNS-only so Caddy can issue and renew Let's Encrypt certificates.
+The A records are DNS-only so Caddy can issue and renew ACME certificates.
 
 ## Stripe (founder deal)
 
@@ -99,13 +97,19 @@ Create a free Cal.com event at `cal.com/chainproof/15min`:
 
 ## Email
 
-MX, SPF, iCloud DKIM, and DMARC are configured in Cloudflare. Remaining steps:
+Cloudflare Email Routing is enabled (receive-only):
 
-1. Confirm `chainproof.site` is verified under iCloud+ → Custom Email Domain.
-   Add the Apple verification TXT if iCloud still shows it as pending.
-2. Confirm `founder@chainproof.site` (and `security@` if used) can receive.
-3. Send/receive tests to Gmail and Outlook; run a message through
-   mail-tester.com before cold outreach.
+- `founder@chainproof.site` → `chainproof1@gmail.com`
+- `security@chainproof.site` → `chainproof1@gmail.com`
+- MX: `route1/route2/route3.mx.cloudflare.net`
+- SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all`
+- DKIM: Cloudflare Email Routing (`cf2024-1._domainkey`)
+- DMARC: `v=DMARC1; p=none; rua=mailto:founder@chainproof.site`
+
+Remaining: sending as `founder@chainproof.site` is not configured yet. Use
+Gmail "Send mail as" with an SMTP relay, or move to a real mailbox provider
+when volume justifies it. Send/receive tests to Gmail and Outlook before
+outreach.
 
 ## Receiver
 
