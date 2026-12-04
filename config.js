@@ -6,8 +6,7 @@ window.CHAINPROOF_CONFIG = {
   stripeFounderLink: "",
 
   // Cal.com event for the 15-minute founder onboarding call.
-  // Leave empty until the event exists; CTAs then fall back to email.
-  bookingLink: "",
+  bookingLink: "https://cal.com/michael-qppxjr/15min",
 
   // Public contact address shown on the site.
   email: "founder@chainproof.site",

@@ -13,7 +13,7 @@ Edit `config.js`:
 ```js
 window.CHAINPROOF_CONFIG = {
   stripeFounderLink: "", // optional text-link fallback; buy button is embedded
-  bookingLink: "", // set after creating the Cal.com event
+  bookingLink: "https://cal.com/michael-qppxjr/15min", // Cal.com event
   email: "founder@chainproof.site",
   cloudflareAnalyticsToken: ""                    // optional
 };
@@ -87,7 +87,7 @@ agent key once, within 1 business day.
 
 ## Booking
 
-Create a free Cal.com event at `cal.com/chainproof/15min`:
+Create a free Cal.com event at `cal.com/michael-qppxjr/15min`:
 
 - 15 minutes, one host.
 - Require name, email, company.
